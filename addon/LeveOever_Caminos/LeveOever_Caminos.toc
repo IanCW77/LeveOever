@@ -1,0 +1,34 @@
+## Interface: 16001
+## Title: LeveOever 1.2.0: paths
+## Title-esES: LeveOever 1.2.0: caminos
+## Title-esMX: LeveOever 1.2.0: caminos
+## Group: LeveOever
+## Notes: Walking maps for the LeveOever arrow. From Polestar (GPL-3.0). Loaded only when needed.
+## Notes-esES: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.
+## Notes-esMX: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.
+## Author: Polestar; Sefu (Swiftpath); Cillian Berragan (Shortest Path Forever)
+## Version: 0.5.1
+## LoadOnDemand: 1
+## Dependencies: LeveOever
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/fitzforge/polestar
+
+Nav\Nav.xml
+Trails\Trails.lua
+Routing\Costs.lua
+Routing\Doorways.lua
+Routing\PathGrid.lua
+Routing\LiftWalk.lua
+Routing\Passages.lua
+Routing\Path.lua
+Nav3D\Scratch.lua
+Nav3D\TileStore.lua
+Nav3D\Spatial.lua
+Nav3D\Raycast.lua
+Nav3D\Funnel.lua
+Nav3D\LocalAStar.lua
+Nav3D\MacroGraph.lua
+Nav3D\Backend3D.lua
+Routing\Backend.lua
+Routing\PathJobs.lua
+API.lua

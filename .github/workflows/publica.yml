@@ -1,0 +1,29 @@
+# Cada vez que main trae una versión nueva en LeveOever.toc: pruebas, .zip, instalador y publicación.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publica:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas del addon
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq luajit
+          cd desarrollo/prueba
+          for t in ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX"; do set -- $t; echo "== $t"; luajit "$1.lua" $2; done
+          for l in enUS esES esMX; do sh todo.sh $l | tee /tmp/todo.txt; grep -qx 'terminadas: 56' /tmp/todo.txt; done
+      - name: Construir
+        run: sh desarrollo/instalador/construye.sh "$GITHUB_REPOSITORY"
+      - name: Publicar si la versión es nueva
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's/^## Version: *//p' addon/LeveOever/LeveOever.toc | tr -d '\r')
+          if gh release view "v$v" >/dev/null 2>&1; then echo "La $v ya está publicada"; exit 0; fi
+          gh release create "v$v" "LeveOever-$v.zip" "LeveOever-Instalador-$v.exe" --target "$GITHUB_SHA" --title "LeveOever $v" --notes "Novedades en addon/LeveOever/LEEME.txt"

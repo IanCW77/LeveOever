@@ -1,0 +1,38 @@
+## Interface: 16001
+## Title: LeveOever 1.2.0: Eastern Kingdoms paths
+## Title-esES: LeveOever 1.2.0: caminos de los Reinos del Este
+## Title-esMX: LeveOever 1.2.0: caminos de los Reinos del Este
+## Group: LeveOever
+## Notes: Walking maps for the LeveOever arrow. From Polestar (GPL-3.0). Loaded only when needed.
+## Notes-esES: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.
+## Notes-esMX: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.
+## Author: Polestar; Sefu (Swiftpath); Cillian Berragan (Shortest Path Forever)
+## Version: 0.5.1
+## LoadOnDemand: 1
+## Dependencies: LeveOever_Caminos
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/fitzforge/polestar
+
+Nav0_1.lua
+Nav0_2.lua
+Nav0_3.lua
+Nav0_4.lua
+Nav0_5.lua
+Nav0_6.lua
+Nav0_7.lua
+Nav0_8.lua
+Nav0_9.lua
+Nav0_10.lua
+Nav0_11.lua
+Nav0_12.lua
+Nav0_13.lua
+Nav0_14.lua
+Nav0_15.lua
+Nav0_16.lua
+Nav0_17.lua
+Nav0_18.lua
+Nav0_19.lua
+Nav0_20.lua
+Nav0_21.lua
+Nav0_22.lua
+Nav0_23.lua

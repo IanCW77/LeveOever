@@ -1,0 +1,46 @@
+CRÉDITOS / CREDITS
+==================
+
+LeveOever es software libre con licencia GNU GPL versión 3 (LICENCIA.txt), sin ninguna garantía.
+Puedes usarlo, cambiarlo y compartirlo con esa misma licencia. Es gratis y su código se puede leer.
+LeveOever is free software under the GNU GPL version 3 (LICENCIA.txt), with no warranty.
+
+De dónde salen los datos
+------------------------
+Rutas, misiones de clase, textos y viajes: Polestar 0.5.1, de The Polestar authors (GPL-3.0),
+https://github.com/Polestar-Guides/polestar, commit faf271e (29 dic 2026).
+Cambios hechos aquí (31 dic 2026): las guías se pasaron a un formato propio más pequeño, se quitaron las
+de clase más largas (legendarias y de conjunto), se separaron las misiones de clase en necesarias, recomendadas y opcionales, se
+tradujeron los títulos que faltaban y se añadieron las posadas y la decisión de la piedra de hogar.
+El código de la carpeta LeveOever es propio: no incluye código de Polestar.
+
+Añadido en la versión 1.1.0 (31 dic 2026):
+- Misiones de clase nuevas, objetos que inician misión y posadas: forever-db, la base de datos de Polestar
+  (GPL-3.0), del mismo commit. Los consejos de esas misiones están escritos para este addon.
+- Ruta de área para mago: orden y posiciones de Azeroth Pilot Reloaded, de sus autores (GPL-3.0),
+  https://github.com/Azeroth-Pilot-Reloaded/azeroth-pilot-reloaded, commit 6950556 (31 dic 2026).
+  Se pasó a un formato propio y se completó con enemigos y objetivos de forever-db.
+- Caminos de la flecha: carpetas LeveOever_Caminos, LeveOever_CaminosEste y LeveOever_CaminosKalimdor.
+  Son copias de Polestar_Nav, Polestar_Nav_EK y Polestar_Nav_Kalimdor (GPL-3.0 o posterior), con mallas de
+  Sefu (Swiftpath) y un buscador de caminos que parte de Shortest Path Forever, de Cillian Berragan,
+  https://github.com/cjber/shortest-path-forever. Aquí solo se cambiaron los nombres de carpetas y de
+  variables globales, para que no choquen con Polestar. Su licencia y sus créditos van en LeveOever_Caminos.
+- Traducción al español de 1723 consejos de Polestar: hecha para este addon, con los nombres oficiales
+  del cliente cuando existen.
+
+Polestar toma sus datos de estas fuentes, con sus avisos completos en la carpeta Licencias:
+- pfQuest, de Shagu (MIT).
+- CMaNGOS classic-db (GPL-3.0).
+- EG Link output: World of Warcraft: Forever, https://github.com/JIVESCORP/eg-link-output-wowf,
+  de Efficient Games, https://efficient.games (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+  Los datos se redujeron a lo que usa la ruta.
+- TrinityCore, rama forever (GPL-2.0 o posterior).
+- Questie y QuestieDB, con el permiso que Polestar indica en su lista de terceros.
+- DingDB, de Yendi (GPL-3.0): nombres en español.
+- Shortest Path Forever, de Cillian Berragan (GPL-3.0 o posterior): datos de viaje.
+
+Talentos: los planes de Polestar (GPL-3.0) que siguen valiendo y planes nuevos hechos para este addon,
+todos comprobados contra el árbol del cliente 1.60.1.71619.
+
+Los nombres y textos del juego son de Blizzard Entertainment. Este addon no está hecho ni aprobado por Blizzard.
+No contiene nada de Zygor Guides ni de RestedXP.

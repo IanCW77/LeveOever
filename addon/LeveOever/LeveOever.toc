@@ -1,0 +1,48 @@
+## Interface: 16001
+## Title: LeveOever 1.2.0
+## Title-esES: LeveOever 1.2.0
+## Title-esMX: LeveOever 1.2.0
+## Notes: Leveling route 1-60 with arrow, class quests, hearthstone advice and talents for your spec.
+## Notes-esES: Ruta de leveo 1-60 con flecha, misiones de clase, piedra de hogar y talentos de tu rama.
+## Notes-esMX: Ruta de leveo 1-60 con flecha, misiones de clase, piedra de hogar y talentos de tu rama.
+## Version: 1.2.0
+## Author: LeveOever
+## X-License: GPL-3.0-only
+## IconTexture: Interface\Icons\INV_Misc_Map_01
+## Category: Quests
+## Group: LeveOever
+## SavedVariables: LeveOeverDB
+## SavedVariablesPerCharacter: LeveOeverChar
+## AddonCompartmentFunc: LeveOever_Compartimento
+
+Nucleo\Compat.lua
+Nucleo\Idioma.lua
+Datos\Textos_en.lua
+Datos\Textos_es.lua
+Datos\Nombres_enUS.lua
+Datos\Nombres_esMX.lua
+Datos\Nombres_esES.lua
+Nucleo\Guias.lua
+Datos\Rutas_Neutral.lua
+Datos\Rutas_Alianza.lua
+Datos\Rutas_Horda.lua
+Datos\Clases.lua
+Datos\Anadidos.lua
+Datos\Area.lua
+Datos\Zona.lua
+Datos\Viajes.lua
+Datos\Talentos.lua
+Nucleo\Viaje.lua
+Nucleo\Caminos.lua
+Nucleo\Ruta.lua
+Nucleo\Zona.lua
+Nucleo\Talentos.lua
+Nucleo\Experiencia.lua
+Nucleo\Automatico.lua
+Interfaz\Piezas.lua
+Interfaz\Flecha.lua
+Interfaz\Panel.lua
+Interfaz\Mapa.lua
+Interfaz\Talentos.lua
+Interfaz\Asistente.lua
+Nucleo\Inicio.lua

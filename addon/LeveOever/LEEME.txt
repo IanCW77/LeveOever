@@ -1,0 +1,65 @@
+LEVEOEVER 1.2.0
+===============
+
+INSTALAR
+1. Cierra el juego.
+2. Copia las CUATRO carpetas en:
+   World of Warcraft\_forever_\Interface\AddOns
+     LeveOever                  (el addon)
+     LeveOever_Caminos          (caminos para la flecha)
+     LeveOever_CaminosEste      (mapa de los Reinos del Este)
+     LeveOever_CaminosKalimdor  (mapa de Kalimdor)
+   Si no existen las carpetas Interface o AddOns, créalas con esos nombres.
+   Si tenías una versión anterior, borra antes sus carpetas: todas las que empiezan por LeveoForever (el nombre antiguo).
+   Tendrás que elegir otra vez la rama y las opciones. El juego recuerda tus misiones completadas.
+3. Abre el juego. En la pantalla de personajes, pulsa AddOns y comprueba que LeveOever está activado.
+4. Entra con tu personaje. La ventana de inicio sale sola: elige la rama y la forma de levear.
+
+Las tres carpetas de caminos son opcionales y ocupan unos 31 MB. Sin ellas, la flecha va en línea recta.
+Se cargan solas la primera vez que hacen falta, nunca en combate, y esa vez el juego puede dar un tirón corto.
+
+USAR
+- Panel: el paso actual. Clic en una meta para marcarla en el mapa. Clic derecho para darla por hecha.
+- Flecha: hacia dónde ir, siguiendo los caminos. Muévela con Mayús y arrastrar.
+- Piedra de hogar: cuando conviene usarla sale un botón. El addon nunca la usa por ti.
+- Talentos: abre tu árbol y toma el del aro dorado.
+- Aceptar y entregar solo: puedes quitarlo en los ajustes. Con Mayús pulsado se detiene un momento.
+  Si una misión da a elegir recompensa, eliges tú.
+- Formas de levear: misiones, área o las dos. Solo el mago tiene una ruta de área comprobada, desde el nivel 21.
+  En las demás clases el addon te lo dice, mide tu experiencia por hora y sigue con las misiones.
+
+ÓRDENES
+/leveo             ajustes (rama, forma de levear, opciones)
+/leveo panel       mostrar u ocultar el panel
+/leveo talentos    plan de talentos
+/leveo clase       misiones de tu clase
+/leveo piedra      próximos cambios de piedra de hogar
+/leveo saltar      saltar el paso
+/leveo atras       volver al paso anterior
+/leveo reiniciar   recalcular la ruta desde tu nivel
+/leveo informe     texto para copiar si algo falla
+
+SI ALGO FALLA
+Escribe /leveo informe, pulsa Ctrl+C y envía ese texto. No lleva el nombre de tu personaje.
+
+NOVEDADES DE LA 1.2.0
+- Misiones para recoger cerca: el panel enseña las que puedes tomar a menos de 500 yardas, estén o no en la ruta, y la flecha pasa por las que quedan a menos de 350.
+  Clic en una: la flecha va ahí. Clic derecho: no se vuelve a proponer. Con el diario casi lleno se ven, pero la flecha no te lleva.
+- También puedes hacer aquí: objetivos de tu diario que quedan cerca, para avanzar varias misiones a la vez.
+- El mapa del mundo marca todas las misiones que puedes tomar en esa zona.
+- La flecha recorre los puntos donde aparecen los enemigos u objetos: al llegar a uno pasa al siguiente. Si ves al que buscas, lo dice.
+- Se apaga en la ventana de inicio: «Recoger todas las misiones útiles de la zona».
+
+NOVEDADES DE LA 1.1.1
+- El addon pasa a llamarse LeveOever. El nombre y la versión se ven en la lista de addons, en las ventanas y en el chat.
+
+NOVEDADES DE LA 1.1.0
+- Consejos traducidos: los 1723 que solo estaban en inglés.
+- La flecha sigue los caminos en vez de ir en línea recta.
+- Ruta de área para mago, del 21 al 60.
+- Más misiones de clase para paladín, mago, druida y chamán, y objetos que inician misión.
+- Tres posadas más y planes de talentos corregidos.
+
+ENGLISH
+Copy the four folders into World of Warcraft\_forever_\Interface\AddOns, restart the game and type /leveo.
+The three LeveOever_Caminos folders are optional walking maps: without them the arrow points in a straight line.
