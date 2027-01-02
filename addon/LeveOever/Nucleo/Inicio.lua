@@ -12,7 +12,7 @@ end
 local function arranca()
 	LeveOeverDB = completa(LeveOeverDB or {}, { pos = {} })
 	LeveOeverChar = completa(LeveOeverChar or {}, {
-		modo = "mision", auto = true, grupo = false, opcionales = false, flecha = true, caminos = true, panel = true, zona = true, noofrece = {}, vistos = {},
+		modo = "mision", auto = true, grupo = false, opcionales = false, flecha = true, caminos = true, panel = true, zona = true, plegado = false, abre = {}, noofrece = {}, vistos = {},
 		ruta = { paso = 1, hechos = {} }, saltadas = {}, hechas = {}, vuelos = {}, medidas = {}, clase = { hecha = {}, no = {}, espera = {} },
 	})
 	LF.db, LF.char = LeveOeverDB, LeveOeverChar

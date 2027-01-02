@@ -5,30 +5,33 @@ local M = {}
 LF.Mapa = M
 local lienzo
 local marcas = {}
-local ICONO = { sethome = "Interface\\Icons\\INV_Misc_Rune_01", getfp = "Interface\\Icons\\Ability_Mount_Wyvern_01", train = "Interface\\Icons\\INV_Misc_Book_09",
-	accept = "Interface\\GossipFrame\\AvailableQuestIcon", turnin = "Interface\\GossipFrame\\ActiveQuestIcon", vendor = "Interface\\Icons\\INV_Misc_Coin_01" }
+local PUNTO = "Interface\\AddOns\\" .. LF.nombre .. "\\Medios\\punto"
+local JUNTO = 13 -- píxeles: lo que quede más cerca se junta en una sola marca
 
+-- Un número (el orden de la ruta) o un punto pequeño (misiones para recoger). Sin cajas: el mapa se tiene que ver.
 local function marca(i)
 	local b = marcas[i]
 	if b then return b end
 	b = CreateFrame("Frame", nil, lienzo)
-	b:SetSize(22, 22)
+	b:SetSize(14, 14)
 	b:SetFrameStrata("HIGH")
 	b.borde = b:CreateTexture(nil, "BACKGROUND")
-	b.borde:SetTexture(P.BLANCO)
-	b.borde:SetAllPoints()
-	b.icono = b:CreateTexture(nil, "ARTWORK")
-	b.icono:SetPoint("TOPLEFT", 2, -2)
-	b.icono:SetPoint("BOTTOMRIGHT", -2, 2)
-	b.t = P.Texto(b, 12, { 0.1, 0.08, 0.04 })
-	b.t:SetShadowColor(0, 0, 0, 0)
+	b.borde:SetTexture(PUNTO)
+	b.borde:SetPoint("CENTER")
+	b.borde:SetVertexColor(0, 0, 0, 0.7)
+	b.punto = b:CreateTexture(nil, "ARTWORK")
+	b.punto:SetTexture(PUNTO)
+	b.punto:SetPoint("CENTER")
+	b.t = P.Texto(b, 12, P.ORO)
 	b.t:SetPoint("CENTER")
 	b:EnableMouse(true)
 	b:SetScript("OnEnter", function()
-		if not b.texto then return end
 		GameTooltip:SetOwner(b, "ANCHOR_RIGHT")
-		GameTooltip:SetText(b.texto, 1, 0.82, 0.3, 1, true)
-		if b.detalle then GameTooltip:AddLine(b.detalle, 0.8, 0.8, 0.8, true) end
+		for k, v in ipairs(b.lineas) do
+			if k > 8 then GameTooltip:AddLine(L["and %d more"]:format(#b.lineas - 8), 0.6, 0.6, 0.6) break end
+			if k == 1 then GameTooltip:SetText(v[1], 1, 0.82, 0.3, 1, true) else GameTooltip:AddLine(v[1], 1, 0.82, 0.3, true) end
+			if v[2] then GameTooltip:AddLine(v[2], 0.8, 0.8, 0.8, true) end
+		end
 		GameTooltip:Show()
 	end)
 	b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -36,18 +39,30 @@ local function marca(i)
 	return b
 end
 
-local function pon(i, x, y, icono, numero, texto, detalle)
+local function pon(i, v)
 	local b = marca(i)
 	local esc = lienzo:GetEffectiveScale() / UIParent:GetEffectiveScale()
 	local s = esc > 0 and 1 / esc or 1
 	b:SetScale(s)
 	b:ClearAllPoints()
-	b:SetPoint("CENTER", lienzo, "TOPLEFT", x / 100 * lienzo:GetWidth() / s, -y / 100 * lienzo:GetHeight() / s)
-	b.icono:SetShown(icono ~= nil)
-	if icono then b.icono:SetTexture(icono) end
-	b.borde:SetVertexColor(P.ORO[1], P.ORO[2], P.ORO[3], numero and 0.75 or 1)
-	b.t:SetText(numero or "")
-	b.texto, b.detalle = texto, detalle
+	b:SetPoint("CENTER", lienzo, "TOPLEFT", v.x / 100 * lienzo:GetWidth() / s, -v.y / 100 * lienzo:GetHeight() / s)
+	b.lineas = v.lineas
+	b.punto:SetShown(not v.numero)
+	b.borde:SetShown(not v.numero)
+	if v.numero then
+		-- El paso de ahora, grande y dorado; los siguientes, más apagados.
+		local fuente = b.t:GetFont()
+		b.t:SetFont(fuente, v.numero == 1 and 15 or 12, "OUTLINE")
+		local c = v.numero == 1 and P.ORO or P.CLARO
+		b.t:SetTextColor(c[1], c[2], c[3], v.numero == 1 and 1 or math.max(0.55, 1 - v.numero * 0.07))
+		b.t:SetText(tostring(v.numero))
+	else
+		local t = #v.lineas > 1 and 7 or 5
+		b.punto:SetSize(t, t)
+		b.borde:SetSize(t + 2, t + 2)
+		b.punto:SetVertexColor(P.ORO[1], P.ORO[2], P.ORO[3], v.fuera and 0.4 or 0.9)
+		b.t:SetText("")
+	end
 	b:Show()
 end
 
@@ -57,7 +72,21 @@ function M.Pinta()
 	if not WorldMapFrame:IsShown() or not R.paso or R.SinRuta() then return end
 	local mapa = WorldMapFrame:GetMapID()
 	if not mapa then return end
-	local i = 0
+	local esc = lienzo:GetEffectiveScale() / UIParent:GetEffectiveScale()
+	local ancho, alto = lienzo:GetWidth() * esc / 100, lienzo:GetHeight() * esc / 100
+	local lista = {}
+	-- Los números entran primero, así que un punto pegado a un número se suma a él.
+	local function mete(x, y, numero, texto, detalle, fuera)
+		if not x or x < 0 or x > 100 or y < 0 or y > 100 then return end
+		for _, v in ipairs(lista) do
+			if ((v.x - x) * ancho) ^ 2 + ((v.y - y) * alto) ^ 2 < JUNTO * JUNTO then
+				v.lineas[#v.lineas + 1] = { texto, detalle }
+				v.fuera = v.fuera and fuera
+				return
+			end
+		end
+		lista[#lista + 1] = { x = x, y = y, numero = numero, fuera = fuera, lineas = { { texto, detalle } } }
+	end
 	local c, n, o = C.Donde()
 	for _, m in ipairs(R.paso.metas) do
 		if R.Estado(m, R.paso) == "falta" then
@@ -66,24 +95,18 @@ function M.Pinta()
 			p = p or m.pos or (m.cand and m.cand[1])
 			local x, y
 			if p then x, y = G.EnMapa(p, mapa) end
-			if x and x >= 0 and x <= 100 and y >= 0 and y <= 100 then
-				i = i + 1
-				pon(i, x, y, ICONO[m.tipo] or "Interface\\Icons\\Ability_Hunter_SniperShot", nil, R.Texto(m))
-			end
+			mete(x, y, 1, R.Texto(m))
 		end
-	end
-	for _, m in ipairs(LF.Z.EnMapa(mapa)) do
-		i = i + 1
-		local t, d = R.Texto(m)
-		pon(i, m.x, m.y, ICONO.accept, nil, t, (d and d .. ", " or "") .. L["quest level %d"]:format(m.lv) .. (m.fuera and "\n" .. L["Done in another zone"] or ""))
 	end
 	for k, p in ipairs(R.Proximos(6)) do
 		local x, y = C.MundoAMapa(p.c, p.n, p.o, mapa)
-		if x and x >= 0 and x <= 100 and y >= 0 and y <= 100 then
-			i = i + 1
-			pon(i, x, y, p.ligar and ICONO.sethome or nil, not p.ligar and tostring(k + 1) or nil, L["Next point: %s"]:format(k + 1))
-		end
+		mete(x, y, k + 1, (k + 1) .. ". " .. (LF.T(p.t) or L["Next point"]), p.ligar and L["Set your hearthstone here"] or nil)
 	end
+	for _, m in ipairs(LF.Z.EnMapa(mapa)) do
+		local t, d = R.Texto(m)
+		mete(m.x, m.y, nil, t, (d and d .. ", " or "") .. L["quest level %d"]:format(m.lv) .. (m.fuera and ". " .. L["Done in another zone"] or ""), m.fuera)
+	end
+	for i, v in ipairs(lista) do pon(i, v) end
 end
 
 -- Pone el punto de seguimiento del propio juego en una meta.

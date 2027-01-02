@@ -1,12 +1,12 @@
 # Qué debes probar en el juego
 
-LeveOever 1.2.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
+LeveOever 1.3.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
 
 Si algo falla, escribe `/leveo informe`, copia el texto con Ctrl+C y envíamelo con el número de la prueba.
 
 ## Primero, 10 minutos con cualquier personaje
 
-1. **Carga.** En la pantalla de personajes, el botón AddOns muestra «LeveOever 1.2.0» activado, con los tres addons de caminos debajo, y sin aviso de versión antigua. Al entrar no sale ningún error. El nombre y la versión se ven también al pie del panel y en las ventanas.
+1. **Carga.** En la pantalla de personajes, el botón AddOns muestra «LeveOever 1.3.0» activado, con los tres addons de caminos debajo, y sin aviso de versión antigua. Al entrar no sale ningún error. El nombre y la versión se ven también en la ayuda del título del panel y en las ventanas.
 2. **Ventana de inicio.** Sale sola, en tu idioma, con tu clase, facción y nivel correctos. Elige rama y forma de levear, y guarda.
 3. **Panel.** El primer paso corresponde a tu nivel y a tu zona. Los nombres de misiones y personajes son los mismos que muestra el juego.
 4. **Flecha.** Apunta al sitio correcto y la distancia baja al acercarte.
@@ -53,8 +53,15 @@ Para saberlo, escribe esto en el chat con el número de la misión; dice `true` 
 
 ## Nuevo en la 1.2.0
 
-1. **Misiones cerca.** Entra en un pueblo de tu nivel. El panel muestra «Misiones para recoger cerca» y la flecha pasa por ellas antes de salir. Apunta cualquiera que el dador no te ofrezca.
-2. **Varias a la vez.** Con varias misiones de la misma zona, «También puedes hacer aquí» enseña los objetivos cercanos y su cuenta.
+1. **Misiones cerca.** Entra en un pueblo de tu nivel. El panel muestra «Misiones cerca» con su número (clic para abrirla) y la flecha pasa por ellas antes de salir. Apunta cualquiera que el dador no te ofrezca.
+2. **Varias a la vez.** Con varias misiones de la misma zona, «También aquí» enseña los objetivos cercanos y su cuenta.
 3. **Flecha en la zona.** Ve a un campo de enemigos de una misión. Al llegar a un punto vacío, la flecha debe pasar a otro en un segundo o dos.
 4. **A la vista.** Con las placas de nombre activadas, al ver al enemigo la flecha se cambia por «A la vista: nombre». Prueba también en combate: ahí el juego puede ocultar ese dato y la flecha sigue normal.
-5. **Mapa.** Abre el mapa de la zona: las exclamaciones son las misiones que puedes tomar.
+5. **Mapa.** Abre el mapa de la zona: los puntos dorados son las misiones que puedes tomar.
+
+## Nuevo en la 1.3.0
+
+1. **Panel en reposo.** Sin el ratón encima solo se ve el texto sobre un fondo muy suave. Comprueba que se lee bien en zonas claras, como nieve o desierto.
+2. **Ratón encima.** Aparecen el fondo, los botones y la X. Al pasar del panel a los botones no deben desaparecer.
+3. **Plegar.** Un clic en el título deja una sola línea; arrastrar el título mueve el panel sin plegarlo.
+4. **Mapa.** Números sin caja para la ruta y puntos pequeños para las misiones. Prueba también con zoom.

@@ -152,8 +152,14 @@ do
 	LF.F.plan = { piedra = "usar", ahorro = 600, tramos = {} }
 	LF.U.Pinta() assert(f.piedra.visto and f.piedra.t.texto:find("10 min"), "sin aviso de usar")
 	LF.F.plan = nil LF.U.Pinta() assert(not f.piedra.visto, "el aviso no se quita")
-	-- título largo: la cabecera crece
-	local a = f:Titula("Corto") local b = f:Titula(("Un título larguísimo de una misión "):rep(3)) assert(b > a, "el título no baja de línea")
+	-- el panel: pequeño en reposo; botones y cierre solo con el ratón encima; plegado, una línea
+	local function pasa() f.guiones.OnUpdate(f, 1) sano(S, "ratón") end
+	pasa() assert(not f.barra.visto and not f.cierra.visto and f.w <= 240, "el panel se nota demasiado")
+	f.raton = true pasa() assert(f.barra.visto and f.cierra.visto) f.cab.guiones.OnEnter(f.cab) f.raton = false pasa() assert(not f.barra.visto)
+	LF.R.Refresca() local alto = f.h f.cab.guiones.OnMouseUp(f.cab, "LeftButton") assert(LF.char.plegado and f.h < alto and f.h <= 60, "no se pliega") f.cab.guiones.OnMouseUp(f.cab, "LeftButton")
+	-- título largo en las demás ventanas: la cabecera crece
+	f = E.LeveOeverAsistente
+	local a = f:Titula("Corto") local b = f:Titula(("Un título larguísimo de una misión "):rep(3)) assert(b > a, "el título no baja de línea") f = E.LeveOeverPanel
 	-- talentos al lado del panel
 	local ancla
 	rawset(f, "GetLeft", function() return 900 end)

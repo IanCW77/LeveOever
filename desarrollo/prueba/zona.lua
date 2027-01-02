@@ -6,6 +6,7 @@ local S = J.nuevo(idioma, { clase = "WARRIOR", raza = "Human", faccion = "Allian
 local E, LF = S.E, S.LF
 local R, Z, C = LF.R, LF.Z, LF.C
 LF.Asis.Guarda()
+local cerrado
 local function sin() assert(#LF.errores == 0, LF.errores[1]) end
 local flecha = function() E.LeveOeverFlecha.guiones.OnUpdate(E.LeveOeverFlecha, 1) sin() end
 local function repinta() S.pasa(4) Z.sucio = true R.Refresca() flecha() sin() end
@@ -17,6 +18,8 @@ local d = Z.Ficha(87) assert(d, "87") local p = Z.Sitios("n247")[1]
 S.pos = { p.c, p.n, p.o } repinta()
 assert(#Z.tomar >= 3, "pocas misiones cerca: " .. #Z.tomar)
 print("cerca de Villa Dorada, nivel 7:") for _, m in ipairs(Z.tomar) do print("  ", R.Texto(m)) end
+for _, b in ipairs(S.marcos) do if b.visto and b.abre == "tomar" then cerrado = b end end
+assert(cerrado and #filas() <= 8, "el grupo no sale plegado") print("alto plegado", E.LeveOeverPanel.h) cerrado.guiones.OnEnter(cerrado) cerrado.guiones.OnClick(cerrado, "LeftButton") print("alto abierto", E.LeveOeverPanel.h)
 local vistas = 0 for _, b in ipairs(filas()) do if b.meta.zona then vistas = vistas + 1 end end
 assert(vistas >= 3, "el panel no las enseña")
 for _, m in ipairs(Z.tomar) do
@@ -106,7 +109,10 @@ LF.char.zona = true S.enDiario, S.obj, S.nivel = {}, {}, 7 S.entregada = { [54] 
 local _, m3 = R.Destino() assert(m3.zona and m3.tipo == "accept") S.pos = { m3.pos.c, m3.pos.n, m3.pos.o }
 for _ = 1, 60 do S.pasa(0.5) R.Destino() end assert(LF.char.noofrece[m3.q], "no suelta el desvío")
 -- Mapa abierto
-E.WorldMapFrame.visto = true S.mapa = 1429 LF.Mapa.Pinta() local v = Z.EnMapa(1429) print("en el mapa de la zona:", #v) assert(#v >= 5)
+E.WorldMapFrame.visto = true S.mapa = 1429 LF.Mapa.Pinta() local num, puntos = 0, 0
+for _, b in ipairs(S.marcos) do if b.lineas and b.visto then b.guiones.OnEnter(b) if b.punto.visto then puntos = puntos + 1 else num = num + 1 end end end
+print("mapa: números", num, "puntos", puntos) assert(puntos > 0 and puntos < 20, "no agrupa") sin()
+local v = Z.EnMapa(1429) print("en el mapa de la zona:", #v) assert(#v >= 5)
 -- Coste
 local t = os.clock() for _ = 1, 200 do Z.sucio = true Z.Mira() end local ms = (os.clock() - t) * 5
 print(("mirar alrededor: %.2f ms"):format(ms)) assert(ms < 5) sin()

@@ -16,7 +16,9 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq luajit
           cd desarrollo/prueba
-          for t in ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX"; do set -- $t; echo "== $t"; luajit "$1.lua" $2; done
+          # Las mismas pruebas, repartidas entre los núcleos; xargs falla si falla cualquiera.
+          printf '%s\n' ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX" |
+            xargs -P "$(nproc)" -I{} bash -c 'set -- {}; if luajit "$1.lua" $2 > "/tmp/p_$1_$2.txt" 2>&1; then echo "bien: {}"; else echo "FALLA: {}"; tail -30 "/tmp/p_$1_$2.txt"; exit 1; fi'
           for l in enUS esES esMX; do sh todo.sh $l | tee /tmp/todo.txt; grep -qx 'terminadas: 56' /tmp/todo.txt; done
       - name: Construir
         run: sh desarrollo/instalador/construye.sh "$GITHUB_REPOSITORY"

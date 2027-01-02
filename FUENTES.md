@@ -44,3 +44,12 @@ Todas las consultas son del 31 de diciembre de 2026. «Repositorio» indica una 
 | Caminos de la flecha | F22 | Probado en simulación |
 | Consejos en español | Traducción propia sobre los textos de F2, con nombres de F23 | Sin revisar por otra persona |
 | Funciones de la API | F10 | Simulado, sin probar en el juego |
+
+## Diseño del panel y del mapa (1.3.0)
+
+Consulta del 2 de enero de 2027, solo mediante los resúmenes del buscador de sus páginas de CurseForge; no se leyó ni copió código. Sirvieron como referencia de estilo: seguidor compacto que se atenúa y se muestra al pasar el ratón.
+
+- Horizon Suite, para Forever (beta) y Retail según su ficha: https://www.curseforge.com/wow/addons/horizon
+- MissionFocus, para Forever y Retail según su ficha: https://www.curseforge.com/wow/addons/missionfocus
+- MiniFader (versión del juego no comprobada): https://www.curseforge.com/wow/addons/minifader
+- Números de ruta sin caja en el mapa: no encontrado un addon de referencia; es una petición del usuario.

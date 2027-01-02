@@ -619,7 +619,7 @@ function R.Proximos(cuantos)
 			if p then
 				local c, n, o
 				if p.c then c, n, o = p.c, p.n, p.o else c, n, o = G.Mundo(p) end
-				if c then t[#t + 1] = { c = c, n = n, o = o, ligar = ligar, trabajo = trabajo, m = p.m } end
+				if c then t[#t + 1] = { c = c, n = n, o = o, ligar = ligar, trabajo = trabajo, m = p.m, t = s.t } end
 			end
 			if #t >= cuantos then break end
 		end

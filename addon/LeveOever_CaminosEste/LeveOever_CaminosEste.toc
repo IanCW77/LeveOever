@@ -1,7 +1,7 @@
 ## Interface: 16001
-## Title: LeveOever 1.2.0: Eastern Kingdoms paths
-## Title-esES: LeveOever 1.2.0: caminos de los Reinos del Este
-## Title-esMX: LeveOever 1.2.0: caminos de los Reinos del Este
+## Title: LeveOever 1.3.0: Eastern Kingdoms paths
+## Title-esES: LeveOever 1.3.0: caminos de los Reinos del Este
+## Title-esMX: LeveOever 1.3.0: caminos de los Reinos del Este
 ## Group: LeveOever
 ## Notes: Walking maps for the LeveOever arrow. From Polestar (GPL-3.0). Loaded only when needed.
 ## Notes-esES: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.

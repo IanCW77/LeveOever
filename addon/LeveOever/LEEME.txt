@@ -1,4 +1,4 @@
-LEVEOEVER 1.2.0
+LEVEOEVER 1.3.0
 ===============
 
 INSTALAR
@@ -41,6 +41,12 @@ USAR
 
 SI ALGO FALLA
 Escribe /leveo informe, pulsa Ctrl+C y envía ese texto. No lleva el nombre de tu personaje.
+
+NOVEDADES DE LA 1.3.0
+- Panel más pequeño y casi transparente: solo enseña lo que falta. El fondo y los botones aparecen al pasar el ratón.
+  El consejo, la experiencia por hora y la piedra de hogar están en la ayuda del título. Clic en el título: pliega el panel a una línea.
+- Las misiones cercanas ocupan una línea; un clic la abre.
+- Mapa: números sin caja para el orden de la ruta y puntos pequeños para las misiones que puedes tomar. Lo que está junto se agrupa.
 
 NOVEDADES DE LA 1.2.0
 - Misiones para recoger cerca: el panel enseña las que puedes tomar a menos de 500 yardas, estén o no en la ruta, y la flecha pasa por las que quedan a menos de 350.
