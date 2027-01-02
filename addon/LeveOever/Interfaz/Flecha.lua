@@ -101,7 +101,7 @@ local function pinta(_, dt)
 	if acum < 0.04 then return end
 	acum = 0
 	if GetTime() >= siguientePlan then calcula() end
-	local quiere = LF.char.flecha ~= false and destino and not C.EnVuelo()
+	local quiere = LF.char.activo and LF.char.flecha ~= false and destino and not C.EnVuelo()
 	if not quiere then
 		f.img:Hide() f.dist:SetText("") f.que:SetText("")
 		F.Piedra(false)
@@ -148,6 +148,7 @@ local function pinta(_, dt)
 	f.dist:SetText(L["%d yd"]:format(d) .. "  " .. minutos(d * rodeo / C.Velocidad()))
 end
 
+function F.Recalcula() siguientePlan = 0 end
 function F.Inicia()
 	crea()
 	local err

@@ -66,8 +66,9 @@ func programa(exe string) error {
 	b, err := orden("schtasks.exe", "/Create", "/F", "/TN", tarea, "/SC", "HOURLY", "/MO", "2", "/TR", `"`+exe+`"`).CombinedOutput()
 	return conTexto(err, strings.TrimSpace(string(b)))
 }
+func programado() bool { return orden("schtasks.exe", "/Query", "/TN", tarea).Run() == nil }
 func desprograma() error {
-	if orden("schtasks.exe", "/Query", "/TN", tarea).Run() != nil {
+	if !programado() {
 		return nil
 	}
 	b, err := orden("schtasks.exe", "/Delete", "/F", "/TN", tarea).CombinedOutput()

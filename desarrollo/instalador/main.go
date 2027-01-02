@@ -1,7 +1,7 @@
 package main
 
 import (
-	"bufio"
+	"crypto/sha256"
 	_ "embed"
 	"errors"
 	"fmt"
@@ -18,6 +18,9 @@ var addonZip []byte
 
 //go:embed carga/actualizador.exe
 var actualizadorExe []byte
+
+//go:embed terminos.txt
+var terminos string
 
 // "si" en el programa que se queda en el ordenador y trabaja sin ventana.
 var silencioso = ""
@@ -73,16 +76,100 @@ func enSilencio() {
 	}
 }
 
-var entrada = bufio.NewReader(os.Stdin)
-
-func pregunta(t string) string {
-	fmt.Print(t)
-	s, _ := entrada.ReadString('\n')
-	return strings.TrimSpace(s)
+// Lo que pasó, para contarlo en la última pantalla.
+type resultado struct {
+	antes, ahora string
+	avisos       []string
 }
-func si(t string) bool {
-	r := strings.ToLower(pregunta(t + " (s/n): "))
-	return r == "s" || r == "si" || r == "sí"
+
+// Instala siempre lo más nuevo: lo publicado, o lo que trae este programa si no hay conexión. di cuenta el paso.
+func trabaja(addons string, auto, borra bool, di func(string)) (resultado, error) {
+	r := resultado{antes: instalada(addons)}
+	_, trae, err := revisa(addonZip)
+	if err != nil {
+		return r, err
+	}
+	di("Buscando la última versión…")
+	v, errRed := actualiza(addons)
+	if errors.Is(errRed, errAbierto) {
+		return r, errRed
+	}
+	if v != trae && !masNueva(instalada(addons), trae) {
+		di("Instalando LeveOever " + trae + "…")
+		if _, err := instala(addonZip, addons); err != nil {
+			return r, err
+		}
+	}
+	r.ahora = instalada(addons)
+	if errRed != nil {
+		r.avisos = append(r.avisos, "No pude comprobar si hay una versión más nueva: "+errRed.Error())
+	}
+	if borra {
+		for _, c := range viejas(addons) {
+			if err := os.RemoveAll(filepath.Join(addons, c)); err != nil {
+				r.avisos = append(r.avisos, "No pude borrar "+c+": "+err.Error())
+			}
+		}
+	}
+	di("Guardando tus opciones…")
+	if err := guarda(addons, auto); err != nil {
+		r.avisos = append(r.avisos, err.Error())
+	}
+	return r, nil
+}
+
+// Carpetas del nombre antiguo que siguen ahí.
+func viejas(addons string) []string {
+	var hay []string
+	for _, c := range antiguas {
+		if i, err := os.Lstat(filepath.Join(addons, c)); err == nil && i.IsDir() {
+			hay = append(hay, c)
+		}
+	}
+	return hay
+}
+
+func guarda(addons string, auto bool) error {
+	if err := os.MkdirAll(casa(), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(archivoCarpeta(), []byte(addons), 0o644); err != nil {
+		return err
+	}
+	exe := filepath.Join(casa(), "LeveOever-Actualizador.exe")
+	if !auto {
+		if err := desprograma(); err != nil {
+			return fmt.Errorf("no pude quitar las actualizaciones automáticas: %w", err)
+		}
+		if err := os.Remove(exe); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+		return nil
+	}
+	if origen == "" {
+		return errors.New("esta copia del instalador no tiene un sitio de descargas: no puede actualizar sola")
+	}
+	if err := os.WriteFile(exe, actualizadorExe, 0o755); err != nil {
+		return err
+	}
+	if err := programa(exe); err != nil {
+		return fmt.Errorf("no pude activar las actualizaciones automáticas: %w", err)
+	}
+	return nil
+}
+
+// Los términos se aceptan una vez por cada versión de su texto.
+func archivoTerminos() string { return filepath.Join(casa(), "terminos.txt") }
+func huella() string          { return fmt.Sprintf("%x", sha256.Sum256([]byte(terminos))) }
+func aceptados() bool {
+	b, _ := os.ReadFile(archivoTerminos())
+	return strings.Contains(string(b), huella())
+}
+func acepta() error {
+	if err := os.MkdirAll(casa(), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(archivoTerminos(), []byte("Aceptados el "+time.Now().Format("2006-01-02 15:04")+"\r\n"+huella()+"\r\n"), 0o644)
 }
 
 func busca() string {
@@ -94,99 +181,7 @@ func busca() string {
 			return a
 		}
 	}
-	fmt.Println("No encontré World of Warcraft: Forever.")
-	fmt.Println("En Battle.net: engranaje junto a Jugar > Mostrar en el Explorador. Copia aquí la dirección de esa carpeta.")
-	for i := 0; i < 5; i++ {
-		t := pregunta("Carpeta de World of Warcraft: ")
-		if a := addonsEn(t); a != "" {
-			return a
-		}
-		fmt.Println("Ahí no está la carpeta _forever_. Prueba con otra.")
-	}
 	return ""
-}
-
-func quita() error {
-	if err := desprograma(); err != nil {
-		return err
-	}
-	for _, n := range []string{"LeveOever-Actualizador.exe", "carpeta.txt", "registro.txt"} {
-		if err := os.Remove(filepath.Join(casa(), n)); err != nil && !os.IsNotExist(err) {
-			return err
-		}
-	}
-	os.Remove(casa())
-	fmt.Println("Actualizaciones automáticas desactivadas. El addon sigue instalado.")
-	return nil
-}
-
-func conVentana() error {
-	_, trae, err := revisa(addonZip)
-	if err != nil {
-		return err
-	}
-	fmt.Println("Instalador de LeveOever", trae)
-	fmt.Println()
-	addons := busca()
-	if addons == "" {
-		return errors.New("sin la carpeta del juego no puedo instalar")
-	}
-	fmt.Println("Carpeta:", addons)
-	for juegoAbierto() {
-		if !si("World of Warcraft está abierto. Ciérralo. ¿Sigo?") {
-			return errors.New("instalación cancelada")
-		}
-	}
-	tiene := instalada(addons)
-	if masNueva(tiene, trae) {
-		fmt.Println("Ya tienes una versión más nueva:", tiene)
-	} else {
-		v, err := instala(addonZip, addons)
-		if err != nil {
-			return err
-		}
-		fmt.Println("Instalada la versión", v)
-	}
-	var hay []string
-	for _, c := range antiguas {
-		if i, err := os.Lstat(filepath.Join(addons, c)); err == nil && i.IsDir() {
-			hay = append(hay, c)
-		}
-	}
-	if len(hay) > 0 && si("Hay carpetas del nombre antiguo ("+strings.Join(hay, ", ")+"). ¿Las borro?") {
-		for _, c := range hay {
-			if err := os.RemoveAll(filepath.Join(addons, c)); err != nil {
-				return err
-			}
-		}
-	}
-	if origen == "" {
-		fmt.Println("Esta copia del instalador no tiene un sitio de descargas: para actualizar, usa un instalador más nuevo.")
-		return nil
-	}
-	if v, err := actualiza(addons); err != nil {
-		fmt.Println("No pude mirar si hay una versión más nueva:", err)
-	} else if v != "" {
-		fmt.Println("Actualizado a la", v)
-	}
-	if !si("¿Actualizar LeveOever automáticamente? Windows mirará cada 2 horas si hay versión nueva") {
-		return quita()
-	}
-	if err := os.MkdirAll(casa(), 0o755); err != nil {
-		return err
-	}
-	exe := filepath.Join(casa(), "LeveOever-Actualizador.exe")
-	if err := os.WriteFile(exe, actualizadorExe, 0o755); err != nil {
-		return err
-	}
-	if err := os.WriteFile(archivoCarpeta(), []byte(addons), 0o644); err != nil {
-		return err
-	}
-	if err := programa(exe); err != nil {
-		return fmt.Errorf("el addon está instalado, pero no pude activar las actualizaciones: %w", err)
-	}
-	fmt.Println("Actualizaciones automáticas activadas. Para quitarlas, abre otra vez este instalador y responde n.")
-	return nil
 }
 
 func main() {
@@ -194,12 +189,5 @@ func main() {
 		enSilencio()
 		return
 	}
-	err := conVentana()
-	if err != nil {
-		fmt.Println("\nERROR:", err)
-	}
-	pregunta("\nPulsa Intro para cerrar.")
-	if err != nil {
-		os.Exit(1)
-	}
+	ventana()
 }

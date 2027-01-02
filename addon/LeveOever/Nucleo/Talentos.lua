@@ -191,7 +191,7 @@ LF.Al("PLAYER_LEVEL_UP", function()
 		LF.Avisa("TALENTOS")
 		local e = C.Nivel() >= 10 and T.Estado()
 		if e and e.siguiente and (e.libres or 0) > 0 then
-			LF.Dice(L["You have a talent point: %s"]:format(T.NombreTalento(e.siguiente.k, e.siguiente.nodo)))
+			LF.Dice(L["You have a talent point: %s"]:format(T.NombreTalento(e.siguiente.k, e.siguiente.nodo)), true)
 		end
 	end)
 end)

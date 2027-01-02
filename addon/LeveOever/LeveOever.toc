@@ -1,11 +1,11 @@
 ## Interface: 16001
-## Title: LeveOever 1.4.0
-## Title-esES: LeveOever 1.4.0
-## Title-esMX: LeveOever 1.4.0
+## Title: LeveOever 1.5.0
+## Title-esES: LeveOever 1.5.0
+## Title-esMX: LeveOever 1.5.0
 ## Notes: Leveling route 1-60 with arrow, class quests, hearthstone advice and talents for your spec.
 ## Notes-esES: Ruta de leveo 1-60 con flecha, misiones de clase, piedra de hogar y talentos de tu rama.
 ## Notes-esMX: Ruta de leveo 1-60 con flecha, misiones de clase, piedra de hogar y talentos de tu rama.
-## Version: 1.4.0
+## Version: 1.5.0
 ## Author: LeveOever
 ## X-License: GPL-3.0-only
 ## IconTexture: Interface\Icons\INV_Misc_Map_01
@@ -47,4 +47,5 @@ Interfaz\Panel.lua
 Interfaz\Mapa.lua
 Interfaz\Talentos.lua
 Interfaz\Asistente.lua
+Interfaz\Boton.lua
 Nucleo\Inicio.lua

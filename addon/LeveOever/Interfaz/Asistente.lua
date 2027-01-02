@@ -100,7 +100,7 @@ function A.Guarda()
 	R.MiraClase()
 	LF.Avisa("RUTA_SUCIA")
 	R.Refresca()
-	LF.U.Muestra(true)
+	if c.activo then LF.U.Muestra(true) end
 	LF.Avisa("TALENTOS")
 end
 

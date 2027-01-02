@@ -10,6 +10,6 @@ mkdir -p carga; export CGO_ENABLED=0
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.silencioso=si -X main.origen=$origen" -o "$raiz/.act.exe" .
 mv "$raiz/.act.exe" carga/actualizador.exe; cp "$zip" carga/addon.zip
 go test ./...; GOOS=windows go vet ./...
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.origen=$origen" -o "$raiz/LeveOever-Instalador-$v.exe" .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.origen=$origen" -o "$raiz/LeveOever-Instalador-$v.exe" .
 rm -rf carga
 echo "hecho: $v, descargas de: ${origen:-ninguna}"

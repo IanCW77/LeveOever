@@ -5,7 +5,7 @@ local AQUI = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
 local RAIZ = os.getenv("LEVEO_ADDON") or (AQUI .. "../../addon/LeveOever/")
 local MAPAS = dofile(AQUI .. "mapas.lua")
 local METODOS = {}
-for m in ([[SetPoint SetText SetScript Hide Show SetSize GetStringHeight SetShown SetTexture CreateTexture ClearAllPoints SetTextColor SetHeight IsShown GetHeight SetFrameStrata SetVertexColor EnableMouse SetWidth SetShadowColor SetOwner SetJustifyH HookScript StopMovingOrSizing StartMoving SetWordWrap SetScale SetMovable SetClampedToScreen SetAttribute SetAllPoints RegisterForDrag RegisterForClicks GetWidth IsMouseOver GetBottom GetTop GetLeft GetEffectiveScale AddLine SetSpellByID SetShadowOffset SetScrollChild SetRotation SetMultiLine SetJustifyV SetFrameLevel SetFontObject SetFont SetFocus SetAutoFocus HighlightText GetOwner GetFrameLevel GetFont CreateFontString RegisterEvent SetAlpha SetTexCoord SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue]]):gmatch("%S+") do METODOS[m] = true end
+for m in ([[SetPoint SetText SetScript Hide Show SetSize GetStringHeight SetShown SetTexture CreateTexture ClearAllPoints SetTextColor SetHeight IsShown GetHeight SetFrameStrata SetVertexColor EnableMouse SetWidth SetShadowColor SetOwner SetJustifyH HookScript StopMovingOrSizing StartMoving SetWordWrap SetScale SetMovable SetClampedToScreen SetAttribute SetAllPoints RegisterForDrag RegisterForClicks GetWidth IsMouseOver GetBottom GetTop GetLeft GetEffectiveScale AddLine SetSpellByID SetShadowOffset SetScrollChild SetRotation SetMultiLine SetJustifyV SetFrameLevel SetFontObject SetFont SetFocus SetAutoFocus HighlightText GetOwner GetFrameLevel GetFont CreateFontString RegisterEvent SetAlpha SetTexCoord SetStatusBarTexture SetStatusBarColor SetMinMaxValues SetValue GetParent SetParent GetCenter SetDesaturated SetHighlightTexture]]):gmatch("%S+") do METODOS[m] = true end
 function J.nuevo(idioma, yo, opc)
 	opc = opc or {}
 	local S = { t = 1000, nivel = yo.nivel or 1, xp = 0, pos = { 1, 0, 0 }, enDiario = {}, entregada = {}, obj = {}, items = { [6948] = 1 }, hogar = nil, zona = "?", conoce = {}, equipo = {}, piedra = 0, combate = false, dinero = 1e7, salida = {}, timers = {} }
@@ -40,6 +40,9 @@ function J.nuevo(idioma, yo, opc)
 					elseif k == "IsMouseOver" then return s.raton or false
 					elseif k == "SetAlpha" then s.alfa = a[1]
 					elseif k == "SetValue" then s.valor = a[1]
+					elseif k == "GetParent" then return s.padre elseif k == "SetParent" then s.padre = a[1]
+					elseif k == "GetCenter" then return 100, 100
+					elseif k == "SetDesaturated" then s.gris = a[1]
 					elseif k == "GetBottom" then return 200
 					elseif k == "SetScript" then s.guiones[a[1]] = a[2]
 					elseif k == "HookScript" then local v = s.guiones[a[1]] s.guiones[a[1]] = function(...) if v then v(...) end a[2](...) end
@@ -71,6 +74,7 @@ function J.nuevo(idioma, yo, opc)
 	S.objeto = objeto
 	E.CreateFrame = objeto
 	E.UIParent = objeto("Frame") E.UIParent.w, E.UIParent.h = 1366, 768
+	E.Minimap = objeto("Minimap") E.Minimap.w, E.Minimap.h = 140, 140
 	E.GameTooltip = objeto("GameTooltip")
 	E.GameFontNormal = objeto("Font")
 	E.ChatFontNormal = objeto("Font")

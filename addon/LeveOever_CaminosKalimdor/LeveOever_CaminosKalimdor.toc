@@ -1,7 +1,7 @@
 ## Interface: 16001
-## Title: LeveOever 1.4.0: Kalimdor paths
-## Title-esES: LeveOever 1.4.0: caminos de Kalimdor
-## Title-esMX: LeveOever 1.4.0: caminos de Kalimdor
+## Title: LeveOever 1.5.0: Kalimdor paths
+## Title-esES: LeveOever 1.5.0: caminos de Kalimdor
+## Title-esMX: LeveOever 1.5.0: caminos de Kalimdor
 ## Group: LeveOever
 ## Notes: Walking maps for the LeveOever arrow. From Polestar (GPL-3.0). Loaded only when needed.
 ## Notes-esES: Mapas de caminos para la flecha de LeveOever. De Polestar (GPL-3.0). Se cargan solo cuando hacen falta.

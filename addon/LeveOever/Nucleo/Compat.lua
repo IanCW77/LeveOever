@@ -25,7 +25,7 @@ end
 C.Llama = llama
 
 -- Nombre y versión, tal como se ven en ventanas y chat. La versión sale del .toc.
-LF.version = llama(C_AddOns and C_AddOns.GetAddOnMetadata, ADDON, "Version") or "1.4.0"
+LF.version = llama(C_AddOns and C_AddOns.GetAddOnMetadata, ADDON, "Version") or "1.5.0"
 LF.titulo = "LeveOever " .. LF.version
 
 ---------------------------------------------------------------- Eventos
@@ -62,7 +62,8 @@ local avisos = {}
 function LF.Cuando(que, fn) avisos[que] = avisos[que] or {}; table.insert(avisos[que], fn) end
 function LF.Avisa(que, ...) for _, fn in ipairs(avisos[que] or {}) do LF.Seguro(fn, ...) end end
 
-function LF.Dice(texto) print("|cffe8b84b" .. LF.titulo .. ":|r " .. tostring(texto)) end
+-- Con "solo", el mensaje se calla si el addon está apagado.
+function LF.Dice(texto, solo) if solo and LF.char and not LF.char.activo then return end print("|cffe8b84b" .. LF.titulo .. ":|r " .. tostring(texto)) end
 
 ---------------------------------------------------------------- Personaje
 function C.Jugador()

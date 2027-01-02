@@ -2,10 +2,8 @@
 -- Nunca elige una recompensa entre varias ni toca misiones que piden dinero.
 local _, LF = ...
 local C, G = LF.C, LF.G
-local A = {}
-LF.A = A
 
-local function activo() return LF.char and LF.char.auto and not IsShiftKeyDown() end
+local function activo() return LF.char and LF.char.activo and LF.char.auto and not IsShiftKeyDown() end
 
 -- Misiones que la ruta toma: las de la guía actual, las de paso y las de la guía a la que se vuelve.
 local cache, de = {}, nil
@@ -23,7 +21,6 @@ local function deRuta(q)
 	end
 	return cache[q] ~= nil
 end
-A.DeRuta = deRuta
 local function acepta(q)
 	if not deRuta(q) then return LF.Z.Recomienda(q) end
 	-- Una misión de grupo que el jugador no pidió no se toma sola.

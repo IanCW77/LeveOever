@@ -204,3 +204,73 @@ func TestCargaReal(t *testing.T) {
 	}
 	t.Log("versión dentro del instalador:", v)
 }
+
+// Lo que hace el botón Instalar: siempre acaba la versión más nueva, con o sin conexión.
+func TestTrabaja(t *testing.T) {
+	t.Setenv("LEVEO_CASA", filepath.Join(t.TempDir(), "casa"))
+	viejoZip, viejoOrigen, viejaAPI, viejoCliente := addonZip, origen, api, cliente
+	defer func() {
+		addonZip, origen, api, cliente, falla = viejoZip, viejoOrigen, viejaAPI, viejoCliente, errors.New("solo en Windows")
+	}()
+	falla = nil
+	nuevo := hazZip("2.0.0")
+	suma := sha256.Sum256(nuevo)
+	var s *httptest.Server
+	s = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/z" {
+			w.Write(nuevo)
+			return
+		}
+		fmt.Fprintf(w, `{"tag_name":"v2.0.0","assets":[{"name":"LeveOever-2.0.0.zip","browser_download_url":"%s/z","digest":"sha256:%s"}]}`, s.URL, hex.EncodeToString(suma[:]))
+	}))
+	origen, api, cliente = "a/b", s.URL, s.Client()
+	nada := func(string) {}
+	for _, c := range []struct{ trae, antes, queda string }{{"1.0.0", "", "2.0.0"}, {"1.0.0", "1.0.0", "2.0.0"}, {"2.0.0", "1.0.0", "2.0.0"}, {"2.0.0", "2.0.0", "2.0.0"}, {"3.0.0", "1.0.0", "3.0.0"}, {"1.0.0", "4.0.0", "4.0.0"}} {
+		a := juego(t)
+		if c.antes != "" {
+			_, err := instala(hazZip(c.antes), a)
+			bien(t, err)
+		}
+		addonZip = hazZip(c.trae)
+		r, err := trabaja(a, true, false, nada)
+		bien(t, err)
+		if r.antes != c.antes || r.ahora != c.queda || instalada(a) != c.queda || len(r.avisos) > 0 {
+			t.Fatal(c, r)
+		}
+		if programada == "" || !existe(programada) || guardada() != a {
+			t.Fatal("no quedó programado")
+		}
+		limpio(t, a)
+	}
+	s.Close() // sin conexión
+	a := juego(t)
+	os.MkdirAll(filepath.Join(a, "LeveoForever"), 0o755)
+	os.MkdirAll(filepath.Join(a, "Otro"), 0o755)
+	addonZip = hazZip("1.0.0")
+	r, err := trabaja(a, false, false, nada)
+	bien(t, err)
+	if r.ahora != "1.0.0" || len(r.avisos) != 1 || programada != "" || existe(filepath.Join(casa(), "LeveOever-Actualizador.exe")) || len(viejas(a)) != 1 {
+		t.Fatal("sin conexión", r)
+	}
+	_, err = trabaja(a, false, true, nada)
+	bien(t, err)
+	if len(viejas(a)) != 0 || !existe(filepath.Join(a, "Otro")) {
+		t.Fatal("carpetas antiguas")
+	}
+}
+func TestTerminos(t *testing.T) {
+	t.Setenv("LEVEO_CASA", filepath.Join(t.TempDir(), "casa"))
+	if aceptados() {
+		t.Fatal("aceptados sin aceptar")
+	}
+	bien(t, acepta())
+	if !aceptados() {
+		t.Fatal("no lo recuerda")
+	}
+	viejo := terminos
+	defer func() { terminos = viejo }()
+	terminos += "x"
+	if aceptados() {
+		t.Fatal("otro texto pide aceptar otra vez")
+	}
+}

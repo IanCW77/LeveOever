@@ -2,13 +2,13 @@
 name: Publicar
 on:
   push:
-    branches: [main]
+    branches: [main, "prueba-**"]
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: publicar
+concurrency: publicar-${{ github.ref }}
 jobs:
-  publica:
+  construye:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -17,11 +17,46 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq luajit
           cd desarrollo/prueba
           # Las mismas pruebas, repartidas entre los núcleos; xargs falla si falla cualquiera.
-          printf '%s\n' ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX" "rotacion enUS" "rotacion esMX" |
+          printf '%s\n' ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX" "rotacion enUS" "rotacion esMX" "boton enUS" "boton esMX" |
             xargs -P "$(nproc)" -I{} bash -c 'set -- {}; if luajit "$1.lua" $2 > "/tmp/p_$1_$2.txt" 2>&1; then echo "bien: {}"; else echo "FALLA: {}"; tail -30 "/tmp/p_$1_$2.txt"; exit 1; fi'
           for l in enUS esES esMX; do sh todo.sh $l | tee /tmp/todo.txt; grep -qx 'terminadas: 56' /tmp/todo.txt; done
       - name: Construir
-        run: sh desarrollo/instalador/construye.sh "$GITHUB_REPOSITORY"
+        run: |
+          # Uno con versión 0.9.0, para probar que un instalador viejo instala la última.
+          v=$(sed -n 's/^## Version: *//p' addon/LeveOever/LeveOever.toc | tr -d '\r')
+          cp addon/LeveOever/LeveOever.toc /tmp/toc; sed -i 's/^## Version: .*/## Version: 0.9.0/' addon/LeveOever/LeveOever.toc
+          sh desarrollo/instalador/construye.sh "$GITHUB_REPOSITORY"; cp /tmp/toc addon/LeveOever/LeveOever.toc
+          mkdir viejo nuevo; mv LeveOever-Instalador-0.9.0.exe viejo/; rm LeveOever-0.9.0.zip
+          sh desarrollo/instalador/construye.sh "$GITHUB_REPOSITORY"; mv "LeveOever-$v.zip" "LeveOever-Instalador-$v.exe" nuevo/
+      - uses: actions/upload-artifact@v4
+        with: { name: viejo, path: viejo, retention-days: 1, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: nuevo, path: nuevo, retention-days: 5, compression-level: 0 }
+  ventana:
+    needs: construye
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: desarrollo/instalador }
+      - uses: actions/download-artifact@v4
+      - name: Abrir el instalador y pulsar sus botones
+        shell: bash
+        env: { PYTHONIOENCODING: utf-8 }
+        run: |
+          pip install -q pillow
+          python -u desarrollo/instalador/prueba_ventana.py viejo/*.exe nuevo/*.exe capturas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturas, path: capturas, retention-days: 14 }
+  publica:
+    needs: [construye, ventana]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: nuevo }
       - name: Publicar si la versión es nueva
         env:
           GH_TOKEN: ${{ github.token }}

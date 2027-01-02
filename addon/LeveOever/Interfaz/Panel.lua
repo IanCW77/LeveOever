@@ -295,16 +295,18 @@ function U.Pinta()
 end
 
 function U.Marco() return f end
+function U.Ve() f:SetShown(LF.char.activo and LF.char.panel) end
 function U.Muestra(si)
+	if si and not LF.char.activo then return LF.Boton.Cambia(true) end
 	LF.char.panel = si and true or false
-	f:SetShown(LF.char.panel)
+	U.Ve()
 	U.Pinta()
 end
 function U.Alterna() U.Muestra(not f:IsShown()) end
 
 function U.Inicia()
 	crea()
-	f:SetShown(LF.char.panel ~= false)
+	U.Ve()
 	LF.Cuando("RUTA", U.Pinta)
 	-- El nombre de una misión llega un momento después de pedirlo.
 	local pedido

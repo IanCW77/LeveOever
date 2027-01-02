@@ -330,7 +330,7 @@ end
 -- ¿Se enseña? Mago con Deflagración Arcana (nivel 14) y en un modo que incluya área. Otras clases: solo la cuenta, en «Solo área».
 function A.Activo()
 	local c = LF.char
-	if not c or c.aviso == false or C.EnVuelo() or C.Llama(UnitIsDeadOrGhost, "player") then return false end
+	if not c or not c.activo or c.aviso == false or C.EnVuelo() or C.Llama(UnitIsDeadOrGhost, "player") then return false end
 	if LF.yo.clase == "MAGE" then return (c.modo == "area" or c.modo == "mixto") and sabe.arcana ~= nil end
 	return c.modo == "area" and C.Nivel() >= 14
 end

@@ -129,7 +129,7 @@ local function aro(boton)
 end
 local dibujado
 local function alEntrar(boton)
-	local id = dibujado and boton.GetNodeID and boton:GetNodeID()
+	local id = LF.char.activo and dibujado and boton.GetNodeID and boton:GetNodeID()
 	local orden = id and dibujado.orden[id]
 	if not orden or not GameTooltip or GameTooltip:GetOwner() ~= boton then return end
 	local sig = dibujado.siguiente and dibujado.siguiente.nodo and dibujado.siguiente.nodo.id == id and dibujado.libres > 0
@@ -142,7 +142,7 @@ function T.Dibuja()
 	for _, m in pairs(aros) do m:Hide() end
 	if C.EnCombate() then pendiente = true return end
 	pendiente = false
-	if not a:IsShown() or not a.EnumerateAllTalentButtons then return end
+	if not LF.char.activo or not a:IsShown() or not a.EnumerateAllTalentButtons then return end
 	if a.IsInspecting and a:IsInspecting() then return end
 	local e = T.Estado()
 	if not e or e.sinArbol then return end

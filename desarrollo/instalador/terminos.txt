@@ -1,0 +1,36 @@
+TÉRMINOS Y CONDICIONES DE USO DE LEVEOEVER
+Versión de estos términos: 2 de enero de 2027
+
+1. Qué es LeveOever
+LeveOever es un addon gratuito para World of Warcraft: Forever. Muestra una ruta para subir de nivel y da consejos en pantalla. No juega por ti. Es un proyecto de aficionados, sin relación con Blizzard Entertainment ni aprobado por ella. World of Warcraft y Blizzard Entertainment son marcas de Blizzard Entertainment, Inc.
+
+2. Qué hace este instalador
+- Copia cuatro carpetas en Interface\AddOns, dentro de la carpeta _forever_ del juego: LeveOever, LeveOever_Caminos, LeveOever_CaminosEste y LeveOever_CaminosKalimdor. Si ya existen, las sustituye por completo.
+- No cambia tus otros addons ni los archivos del juego.
+- Guarda en tu carpeta de usuario (%LOCALAPPDATA%\LeveOever) dónde está el juego, que aceptaste estos términos y un registro de las actualizaciones.
+- Cada vez que lo abres y sigues hasta el final, busca la última versión publicada y la instala.
+
+3. Actualizaciones automáticas
+Solo se activan si marcas la casilla. En ese caso, una tarea de Windows mira cada 2 horas si hay una versión nueva y la instala cuando el juego está cerrado. Para quitarlas, abre otra vez este instalador y desmarca la casilla.
+
+4. Internet y privacidad
+El instalador y el actualizador se conectan solo a GitHub, para consultar y descargar versiones. Como cualquier sitio web, GitHub recibe tu dirección IP. LeveOever no recoge ni envía tus datos, los de tu cuenta ni los de tu personaje.
+
+5. Uso responsable
+Usar addons está sujeto a las normas de Blizzard, y cumplirlas es cosa tuya. Un cambio en el juego puede hacer que LeveOever deje de funcionar o muestre datos equivocados.
+
+6. Autoría, copias y clonación
+LeveOever es gratis, pero no es de dominio público. Tiene autores y está protegido por las leyes y los tratados internacionales de derechos de autor. Su licencia, la GNU GPL versión 3, permite copiarlo, cambiarlo y compartirlo solo si la copia conserva los avisos de autor y los créditos, indica los cambios, ofrece su código fuente y mantiene esa misma licencia.
+Toda clonación que no cumpla esas condiciones es ilegal. Por ejemplo: borrar los créditos, presentarlo como obra propia, ocultar el código o distribuirlo con otra licencia. La presunta copia puede ser demandada, nacional e internacionalmente, según lo dictamine la ley, aunque el uso de LeveOever sea gratuito. La licencia tampoco autoriza a presentar una copia como si fuera la versión oficial de LeveOever.
+
+7. Sin garantía
+LeveOever se entrega tal cual, sin garantía de ningún tipo. En la medida en que lo permita la ley, sus autores no responden por daños ni pérdidas derivados de su uso. Nada de esto limita los derechos que la ley te reconoce como consumidor.
+
+8. Licencia y datos de terceros
+El texto completo de la licencia está en LeveOever\LICENCIA.txt, y el origen de los datos, en LeveOever\CREDITOS.txt. Parte de los datos son de otros proyectos con licencia GPL. Si estos términos y la licencia se contradicen, manda la licencia. Nada de lo escrito aquí te quita derechos que ella te da.
+
+9. Desinstalar
+Abre este instalador y desmarca las actualizaciones automáticas. Después, borra las cuatro carpetas del punto 2 y la carpeta %LOCALAPPDATA%\LeveOever.
+
+10. Cambios y contacto
+Si los términos cambian, el instalador te los mostrará de nuevo. El proyecto y su código están en https://github.com/IanCW77/LeveOever

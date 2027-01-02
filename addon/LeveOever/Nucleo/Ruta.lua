@@ -526,7 +526,7 @@ function R.EntraClase(g)
 	R.enClase = true
 	ch().clase.no[g.id] = nil
 	abre(g)
-	LF.Dice(L["Class quest first: %s"]:format(LF.T(g.t)))
+	LF.Dice(L["Class quest first: %s"]:format(LF.T(g.t)), true)
 	R.Refresca()
 end
 
@@ -546,7 +546,7 @@ local function sale(g, terminada)
 		R.guia = G.todas[v.guia]
 		r.guia, r.paso, r.hechos = v.guia, v.paso, v.hechos or {}
 		r.progreso = progreso(pasos())
-		LF.Dice(L["Back to the route"])
+		LF.Dice(L["Back to the route"], true)
 	else
 		local g2 = R.Elige()
 		if g2 then abre(g2) end
@@ -727,7 +727,7 @@ function R.Refresca()
 				for i, g in ipairs(cad) do if g == R.guia then sig = cad[i + 1] end end
 				if not sig then break end
 				abre(sig)
-				if C.Nivel() < sig.min - 1 then LF.Dice(L["You are %d levels below this zone. Kill enemies near your quests until you catch up."]:format(sig.min - C.Nivel())) end
+				if C.Nivel() < sig.min - 1 then LF.Dice(L["You are %d levels below this zone. Kill enemies near your quests until you catch up."]:format(sig.min - C.Nivel()), true) end
 			end
 		end
 	end

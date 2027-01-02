@@ -12,7 +12,7 @@ end
 local function arranca()
 	LeveOeverDB = completa(LeveOeverDB or {}, { pos = {} })
 	LeveOeverChar = completa(LeveOeverChar or {}, {
-		modo = "mision", auto = true, grupo = false, opcionales = false, flecha = true, caminos = true, panel = true, zona = true, aviso = true, plegado = false, abre = {}, noofrece = {}, vistos = {},
+		modo = "mision", activo = true, auto = true, grupo = false, opcionales = false, flecha = true, caminos = true, panel = true, zona = true, aviso = true, plegado = false, abre = {}, noofrece = {}, vistos = {},
 		ruta = { paso = 1, hechos = {} }, saltadas = {}, hechas = {}, vuelos = {}, medidas = {}, clase = { hecha = {}, no = {}, espera = {} },
 	})
 	LF.db, LF.char = LeveOeverDB, LeveOeverChar
@@ -26,7 +26,8 @@ local function arranca()
 	LF.A.Inicia()
 	LF.Aviso.Inicia()
 	R.Inicia()
-	C_Timer.NewTicker(0.5, function() LF.Seguro(R.Pulso) LF.Seguro(LF.Z.Pulso) end)
+	LF.Boton.Inicia()
+	C_Timer.NewTicker(0.5, function() if not LF.char.activo then return end LF.Seguro(R.Pulso) LF.Seguro(LF.Z.Pulso) end)
 	LF.Avisa("LISTO")
 	if not LF.char.listo then LF.Asis.Abre() end
 end
@@ -39,6 +40,7 @@ end)
 local ORDENES = {
 	[""] = function() LF.Asis.Abre() end,
 	panel = function() LF.U.Alterna() end,
+	activar = function() LF.Boton.Cambia() end,
 	talentos = function() LF.Tal.Ventana() end,
 	clase = function() LF.Asis.Clase() end,
 	saltar = function() R.Salta() end,
@@ -57,13 +59,12 @@ local ORDENES = {
 		end
 	end,
 }
-ORDENES.aoe = ORDENES.area
+ORDENES.aoe, ORDENES.toggle = ORDENES.area, ORDENES.activar
 ORDENES.talents, ORDENES.class, ORDENES.skip, ORDENES.back, ORDENES.reset, ORDENES.report, ORDENES.hearth =
 	ORDENES.talentos, ORDENES.clase, ORDENES.saltar, ORDENES.atras, ORDENES.reiniciar, ORDENES.informe, ORDENES.piedra
 SLASH_LEVEOEVER1 = "/leveo"
 SlashCmdList.LEVEOEVER = function(t)
 	if not LF.char then return end
 	local fn = ORDENES[strlower(strtrim(t or ""))]
-	if fn then LF.Seguro(fn) else LF.Dice(L["Commands: /leveo, /leveo panel, /leveo talentos, /leveo clase, /leveo piedra, /leveo saltar, /leveo atras, /leveo area, /leveo reiniciar, /leveo informe"]) end
+	if fn then LF.Seguro(fn) else LF.Dice(L["Commands: /leveo, /leveo activar, /leveo panel, /leveo talentos, /leveo clase, /leveo piedra, /leveo saltar, /leveo atras, /leveo area, /leveo reiniciar, /leveo informe"]) end
 end
-function LeveOever_Compartimento() if LF.char then LF.U.Alterna() end end

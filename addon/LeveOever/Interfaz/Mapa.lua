@@ -69,7 +69,7 @@ end
 function M.Pinta()
 	if not lienzo then return end
 	for _, b in ipairs(marcas) do b:Hide() end
-	if not WorldMapFrame:IsShown() or not R.paso or R.SinRuta() then return end
+	if not LF.char.activo or not WorldMapFrame:IsShown() or not R.paso or R.SinRuta() then return end
 	local mapa = WorldMapFrame:GetMapID()
 	if not mapa then return end
 	local esc = lienzo:GetEffectiveScale() / UIParent:GetEffectiveScale()
