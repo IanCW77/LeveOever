@@ -1,4 +1,4 @@
-LEVEOEVER 1.4.0
+LEVEOEVER 1.5.0
 ===============
 
 INSTALAR
@@ -41,6 +41,13 @@ USAR
 
 SI ALGO FALLA
 Escribe /leveo informe, pulsa Ctrl+C y envía ese texto. No lleva el nombre de tu personaje.
+
+NOVEDADES DE LA 1.5.0
+- Botón en el minimapa: con un clic apaga o enciende todo LeveOever. Con clic derecho abre los ajustes. Se arrastra para moverlo.
+  MinimapButtonButton lo recoge solo y queda con los demás botones. También vale /leveo activar. Cada personaje recuerda si lo apagaste.
+- Apagado no muestra nada, no acepta ni entrega misiones y no escribe en el chat.
+- Instalador nuevo para Windows, con ventana: bienvenida, términos y condiciones, opciones y final.
+  Cada vez que lo abres instala la última versión.
 
 NOVEDADES DE LA 1.4.0
 - Aviso de área para mago, desde el nivel 14, en los modos «Misiones y área» y «Solo área»: qué hechizo toca (con su tecla),

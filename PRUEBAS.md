@@ -1,6 +1,6 @@
 # Qué debes probar en el juego
 
-LeveOever 1.4.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
+LeveOever 1.5.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
 
 Si algo falla, escribe `/leveo informe`, copia el texto con Ctrl+C y envíamelo con el número de la prueba.
 
@@ -75,3 +75,11 @@ Para saberlo, escribe esto en el chat con el número de la misión; dice `true` 
 5. **Poca vida.** Por debajo del 35 % debe aparecer el aviso rojo encima del icono, y desaparecer al curarte.
 6. **Aprendizaje.** Tras 3 combates contra 2 o más enemigos, la palabra «estimado» debe desaparecer. Necesita el medidor de daño del juego.
 7. **Errores.** Mira `/leveo informe` después del primer combate.
+
+## Nuevo en la 1.5.0: botón e instalador
+
+1. **Botón.** Con MinimapButtonButton activado, ábrelo: debe salir un icono de mapa con el nombre LeveOever. Sin él, sale en el borde del minimapa.
+2. **Apagar.** Un clic lo pone gris y oculta panel, flecha, números del mapa, aviso de área y marcas de talentos. Habla con alguien que dé una misión: no debe aceptarla.
+3. **Encender.** Otro clic lo devuelve todo. Apágalo, escribe `/reload` y comprueba que sigue apagado.
+4. **Clic derecho.** Abre los ajustes.
+5. **Instalador.** Ya se prueba solo en un Windows de GitHub en cada versión (`desarrollo/instalador/prueba_ventana.py`). Falta verlo en tu ordenador, con tu carpeta del juego.

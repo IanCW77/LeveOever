@@ -14,6 +14,8 @@ Hace falta LuaJIT. Desde `desarrollo/prueba`:
 | `luajit anadidos.lua esMX` | Misiones nuevas y objetos que inician misión |
 | `luajit area.lua esMX` | Ruta de área de mago |
 | `luajit zona.lua esMX` | Misiones cercanas y flecha que recorre los puntos de aparición |
+| `luajit rotacion.lua esMX` | Aviso de área de mago |
+| `luajit boton.lua esMX` | Botón de encendido y apagado, y MinimapButtonButton |
 | `luajit caminos.lua` y `luajit camina.lua` | Mapas de caminos y personaje que sigue la flecha |
 | `python3 -I ../tools/talentos_cliente.py revisa` | Talentos contra el árbol del cliente |
 
@@ -36,5 +38,9 @@ Necesitas una copia de Polestar y otra de Azeroth Pilot Reloaded (los commits es
 ## Instalador y actualizaciones
 
 `sh instalador/construye.sh dueño/repositorio` hace el .zip y el instalador de Windows (hace falta Go) y pasa sus pruebas. Sin repositorio, el instalador no busca versiones nuevas.
+
+La ventana está en `instalador/ventana_windows.go` y sus textos legales en `instalador/terminos.txt`: si cambian, el instalador vuelve a pedir que se acepten. `instalador/prueba_ventana.py` la abre en un Windows de verdad, pulsa sus botones y hace capturas; GitHub la pasa antes de publicar. Una rama `prueba-…` pasa todo sin publicar.
+
+El cartel y el icono salen de `python3 -I instalador/recursos/dibuja.py ../addon/LeveOever/Medios/flecha.tga`. Después: `go run github.com/akavel/rsrc@v0.10.2 -manifest recursos/programa.manifest -ico recursos/icono.ico -arch amd64 -o recursos_windows_amd64.syso`.
 
 Para publicar una versión: sube el número en `LeveOever.toc` y envíalo a `main`. GitHub Actions (`.github/workflows/publica.yml`) pasa las pruebas, construye y publica. El repositorio debe ser público para que el actualizador descargue. Solo se instala si la suma SHA-256 que da GitHub coincide.

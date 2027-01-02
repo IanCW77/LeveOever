@@ -71,3 +71,15 @@ Consultas del 2 de enero de 2027.
 - **Las fuentes no coinciden:** F32 mete Fogonazo entre la Nova y el Cono y advierte que hay que probarlo; F31 y F33 van de la Nova a la Ventisca. El aviso sigue a F31 y F33 desde el nivel 20, y usa Fogonazo antes.
 - **Sin confirmar en el juego:** que la tabla ExpectedStat coincida con los enemigos reales, y si ya incluye el 20 % de diciembre (se suma aparte, por prudencia).
 - **No encontrado:** una rotación de área comprobada para otras clases.
+
+## Botón e instalador (1.5.0)
+
+Consultas del 2 de enero de 2027.
+
+| Clave | Dato | Dirección | Versión | Uso |
+|---|---|---|---|---|
+| F34 | Qué botones recoge MinimapButtonButton: hijos del minimapa cuyo nombre contiene «MinimapButton» y no acaba en número; mira al entrar y 1 s después (`Logic/Main.lua`). No se copió código | https://github.com/arye321/MinimapButtonButton-forever (e3b7971) | 1.24.12, Interface 16001 | Nombre y momento de crear el botón |
+| F35 | Botón de FarmOever, del mismo autor que este addon (GPL-3.0) | https://github.com/IanCW77/FarmOever (7650c33) | 1.2.0 | `Interfaz/Boton.lua` parte de él |
+| F36 | Qué permite y qué exige la licencia al copiar (apartados 4, 5, 6, 8 y 10) | https://www.gnu.org/licenses/gpl-3.0.html (copia en `LICENSE`) | GPL 3 | Apartado 6 de los términos |
+
+- Los términos del instalador están en `desarrollo/instalador/terminos.txt`. No los ha revisado un abogado.

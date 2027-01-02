@@ -49,6 +49,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: capturas, path: capturas, retention-days: 14 }
+      - name: Capturas en el registro (solo en ramas de prueba)
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        run: for f in capturas/*.png; do echo "FOTO $(basename "$f")"; base64 -w 2000 "$f"; done; echo "FOTO fin"
   publica:
     needs: [construye, ventana]
     if: github.ref == 'refs/heads/main'

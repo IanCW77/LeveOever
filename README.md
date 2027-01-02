@@ -6,7 +6,7 @@ Addon para World of Warcraft: Forever que guía el leveo del 1 al 60: ruta con f
 
 En [Releases](https://github.com/IanCW77/LeveOever/releases/latest):
 
-- **Windows:** descarga `LeveOever-Instalador-….exe` y ábrelo. Puede dejar activadas las actualizaciones automáticas. No está firmado, así que Windows puede avisar de un editor desconocido.
+- **Windows:** descarga `LeveOever-Instalador-….exe` y ábrelo. Cada vez que lo abres instala la última versión, y puede dejar activadas las actualizaciones automáticas. No está firmado, así que Windows puede avisar de un editor desconocido.
 - **A mano:** extrae `LeveOever-….zip` en `World of Warcraft\_forever_\Interface\AddOns`.
 
 En el juego, escribe `/leveo`.
@@ -23,4 +23,4 @@ Para publicar una versión, cambia `## Version` y los títulos en `addon/LeveOev
 
 ## Licencia
 
-GPL-3.0. Los créditos de los datos y mapas están en [CREDITOS.txt](addon/LeveOever/CREDITOS.txt). Proyecto de aficionados, sin relación con Blizzard Entertainment.
+GPL-3.0. LeveOever es gratis, pero tiene autores: las copias deben conservar los avisos de autor y los créditos, indicar los cambios, ofrecer el código y mantener la misma licencia. Una copia que no lo cumpla infringe los derechos de autor. Más en los [términos](desarrollo/instalador/terminos.txt). Los créditos de los datos y mapas están en [CREDITOS.txt](addon/LeveOever/CREDITOS.txt). Proyecto de aficionados, sin relación con Blizzard Entertainment.
