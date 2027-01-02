@@ -55,7 +55,7 @@ local function crea()
 	y = y - 8
 	f.casillas = {}
 	for _, m in ipairs({ { "auto", L["Accept and turn in route quests by itself"] }, { "zona", L["Pick up every useful quest nearby, not only the route's"] }, { "grupo", L["Include group and elite quests"] },
-		{ "opcionales", L["Include optional class quests (gear, no abilities)"] }, { "flecha", L["Show the arrow"] }, { "caminos", L["The arrow follows the paths (uses more memory)"] } }) do
+		{ "opcionales", L["Include optional class quests (gear, no abilities)"] }, { "flecha", L["Show the arrow"] }, { "aviso", L["On-screen AoE helper: spell to press and how many enemies you can take"] }, { "caminos", L["The arrow follows the paths (uses more memory)"] } }) do
 		local o = P.Opcion(f, ANCHO - 32, m[2], nil, function(b) elegido[m[1]] = not elegido[m[1]] b:Pon(elegido[m[1]]) end)
 		o.k = m[1]
 		o:SetPoint("TOPLEFT", 16, y)
@@ -81,7 +81,7 @@ function A.Abre()
 	local yo, c = LF.yo, LF.char
 	yo.nivel = C.Nivel()
 	local plan = T.Plan()
-	elegido = { rama = c.rama or (plan and plan.k), modo = c.modo or "mision", auto = c.auto ~= false, zona = c.zona ~= false, grupo = c.grupo == true, opcionales = c.opcionales == true, flecha = c.flecha ~= false, caminos = c.caminos ~= false }
+	elegido = { rama = c.rama or (plan and plan.k), modo = c.modo or "mision", auto = c.auto ~= false, zona = c.zona ~= false, grupo = c.grupo == true, opcionales = c.opcionales == true, flecha = c.flecha ~= false, caminos = c.caminos ~= false, aviso = c.aviso ~= false }
 	local clase, raza = UnitClass("player"), UnitRace("player")
 	f.quien:SetText(L["%s, %s, level %d"]:format(C.Limpio(clase) or yo.clase or "?", C.Limpio(raza) or yo.raza or "?", yo.nivel))
 	for _, o in ipairs(f.ramas) do o:Pon(o.k == elegido.rama) end

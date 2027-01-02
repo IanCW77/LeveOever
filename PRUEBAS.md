@@ -1,12 +1,12 @@
 # Qué debes probar en el juego
 
-LeveOever 1.3.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
+LeveOever 1.4.0. Nada de esto se pudo probar fuera del juego: aquí solo lo simulé.
 
 Si algo falla, escribe `/leveo informe`, copia el texto con Ctrl+C y envíamelo con el número de la prueba.
 
 ## Primero, 10 minutos con cualquier personaje
 
-1. **Carga.** En la pantalla de personajes, el botón AddOns muestra «LeveOever 1.3.0» activado, con los tres addons de caminos debajo, y sin aviso de versión antigua. Al entrar no sale ningún error. El nombre y la versión se ven también en la ayuda del título del panel y en las ventanas.
+1. **Carga.** En la pantalla de personajes, el botón AddOns muestra «LeveOever 1.4.0» activado, con los tres addons de caminos debajo, y sin aviso de versión antigua. Al entrar no sale ningún error. El nombre y la versión se ven también en la ayuda del título del panel y en las ventanas.
 2. **Ventana de inicio.** Sale sola, en tu idioma, con tu clase, facción y nivel correctos. Elige rama y forma de levear, y guarda.
 3. **Panel.** El primer paso corresponde a tu nivel y a tu zona. Los nombres de misiones y personajes son los mismos que muestra el juego.
 4. **Flecha.** Apunta al sitio correcto y la distancia baja al acercarte.
@@ -65,3 +65,13 @@ Para saberlo, escribe esto en el chat con el número de la misión; dice `true` 
 2. **Ratón encima.** Aparecen el fondo, los botones y la X. Al pasar del panel a los botones no deben desaparecer.
 3. **Plegar.** Un clic en el título deja una sola línea; arrastrar el título mueve el panel sin plegarlo.
 4. **Mapa.** Números sin caja para la ruta y puntos pequeños para las misiones. Prueba también con zoom.
+
+## Nuevo en la 1.4.0: aviso de área (mago, nivel 14 o más)
+
+1. **Encenderlo.** En `/leveo` elige «Misiones y área» o «Solo área». Activa las placas de nombre de los enemigos.
+2. **Cuenta.** Con 2 o 3 enemigos persiguiéndote, el número grande debe coincidir. Cambia de color al pasar del máximo.
+3. **Orden.** Junta, Nova, Traslación, Ventisca, otra Ventisca, Cono de frío. Cada aviso debe cambiar al lanzar el hechizo.
+4. **Tecla.** La esquina del icono muestra tu tecla. No sale si el hechizo está en una macro o usas otro addon de barras.
+5. **Poca vida.** Por debajo del 35 % debe aparecer el aviso rojo encima del icono, y desaparecer al curarte.
+6. **Aprendizaje.** Tras 3 combates contra 2 o más enemigos, la palabra «estimado» debe desaparecer. Necesita el medidor de daño del juego.
+7. **Errores.** Mira `/leveo informe` después del primer combate.

@@ -53,3 +53,21 @@ Consulta del 2 de enero de 2027, solo mediante los resúmenes del buscador de su
 - MissionFocus, para Forever y Retail según su ficha: https://www.curseforge.com/wow/addons/missionfocus
 - MiniFader (versión del juego no comprobada): https://www.curseforge.com/wow/addons/minifader
 - Números de ruta sin caja en el mapa: no encontrado un addon de referencia; es una petición del usuario.
+
+## Aviso de área (1.4.0)
+
+Consultas del 2 de enero de 2027.
+
+| Clave | Dato | Dirección | Versión del juego | Uso |
+|---|---|---|---|---|
+| F28 | Hechizos de mago por rango (nivel, maná, daño, recarga, alcance), vida y daño por segundo de un enemigo normal por nivel: SpellName, SpellLevels, SpellPower, SpellEffect, SpellCooldowns, SpellMisc, SpellRange, SkillLineAbility, ExpectedStat (ExpansionID -2) | https://wago.tools/db2/ (por ejemplo https://wago.tools/db2/ExpectedStat/csv?build=1.60.1.71619) | 1.60.1.71619 | Rotación y cuenta de enemigos |
+| F29 | Qué funciones devuelven valores secretos y cuáles no, medidor de daño, curvas y orden de las barras: documentación de la interfaz, rama forever | https://github.com/Gethe/wow-ui-source/tree/forever | 1.60.1.71619 | Qué puede leer el aviso |
+| F30 | WeakAuras para Forever: cómo funciona y qué no puede hacer. Licencia GPL-2.0. No se copió código | https://github.com/dldvlpr-addons-wow/WeakAuras-Forever | 1.60.1 | Referencia de diseño |
+| F31 | Secuencia de área de 14 a 60 y ajuste del 13 de noviembre: Ventisca rompe Nova de Escarcha | https://classic.goldgoblin.net/en/wow-forever-mage-aoe-leveling/ | WoW Forever | Rotación |
+| F32 | Secuencia de área por tramos; resume la guía de Kargoz en Mobalytics, que no se pudo abrir (error 403) | https://wowforeverrotation.wiki/rotations/wow-forever-frost-mage-aoe-leveling-full-rotation-build | WoW Forever | Rotación |
+| F33 | Grupos de 4 a 6 enemigos; enemigos del mundo, 20 % más de daño desde el 1 de diciembre; Ventisca mejorada, 40 % durante 1,5 s | https://gamingcy.com/blog/wow-forever-mage-leveling-guide | WoW Forever | Cuenta de enemigos |
+
+- **Cálculo propio, no es un dato del juego:** cada enemigo pega durante 5 s por grupo y se deja un 20 % de vida de margen. Se eligió porque da de 3 a 5 enemigos entre los niveles 14 y 60, cerca de lo que dicen F31 y F33. Después manda lo medido en tus combates.
+- **Las fuentes no coinciden:** F32 mete Fogonazo entre la Nova y el Cono y advierte que hay que probarlo; F31 y F33 van de la Nova a la Ventisca. El aviso sigue a F31 y F33 desde el nivel 20, y usa Fogonazo antes.
+- **Sin confirmar en el juego:** que la tabla ExpectedStat coincida con los enemigos reales, y si ya incluye el 20 % de diciembre (se suma aparte, por prudencia).
+- **No encontrado:** una rotación de área comprobada para otras clases.

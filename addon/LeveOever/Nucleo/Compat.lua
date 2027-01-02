@@ -25,7 +25,7 @@ end
 C.Llama = llama
 
 -- Nombre y versión, tal como se ven en ventanas y chat. La versión sale del .toc.
-LF.version = llama(C_AddOns and C_AddOns.GetAddOnMetadata, ADDON, "Version") or "1.3.0"
+LF.version = llama(C_AddOns and C_AddOns.GetAddOnMetadata, ADDON, "Version") or "1.4.0"
 LF.titulo = "LeveOever " .. LF.version
 
 ---------------------------------------------------------------- Eventos
