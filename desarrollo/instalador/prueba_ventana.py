@@ -27,6 +27,7 @@ class Instalador:
     def __init__(s, exe, **env):
         s.p = subprocess.Popen([exe], env={**os.environ, **env})
         s.h = espera(lambda: u.FindWindowW('LeveOeverInstalador', None), 20, 'la ventana')
+        espera(lambda: s.ve(1), 20, 'que se vea')
     def foto(s, n): # y comprueba que se ven el cartel y el título
         foto(s.h, n); assert s.ve(40), 'no se ve el título'; p = W.POINT(0, 0); u.ClientToScreen(s.h, C.byref(p)); e = 1.5 if n[1:5] == '-150' else 1
         im = ImageGrab.grab((p.x, p.y, p.x + int(640 * e), p.y + int(440 * e))).convert('L')
