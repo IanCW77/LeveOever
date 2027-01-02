@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency: publicar-${{ github.ref }}
 jobs:
-  construye:
+  addon:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,10 @@ jobs:
           printf '%s\n' ui varios camina caminos "zona enUS" "zona esES" "zona esMX" "anadidos esMX" "area esMX" "rotacion enUS" "rotacion esMX" "boton enUS" "boton esMX" |
             xargs -P "$(nproc)" -I{} bash -c 'set -- {}; if luajit "$1.lua" $2 > "/tmp/p_$1_$2.txt" 2>&1; then echo "bien: {}"; else echo "FALLA: {}"; tail -30 "/tmp/p_$1_$2.txt"; exit 1; fi'
           for l in enUS esES esMX; do sh todo.sh $l | tee /tmp/todo.txt; grep -qx 'terminadas: 56' /tmp/todo.txt; done
+  construye:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
       - name: Construir
         run: |
           # Uno con versión 0.9.0, para probar que un instalador viejo instala la última.
@@ -54,7 +58,7 @@ jobs:
         shell: bash
         run: for f in capturas/*.png; do echo "FOTO $(basename "$f")"; base64 -w 2000 "$f"; done; echo "FOTO fin"
   publica:
-    needs: [construye, ventana]
+    needs: [addon, construye, ventana]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:

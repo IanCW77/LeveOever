@@ -128,6 +128,7 @@ func crea() {
 	v.letra, v.letraTitulo = letra("Segoe UI", 10, 400), letra("Georgia", 17, 400)
 	v.titulo = pieza("STATIC", "", 0x80, 0, x, 24, w, 32, idTitulo) // SS_NOPREFIX
 	manda(v.titulo, 0x0030, v.letraTitulo, 1)
+	muestra(v.titulo, true)
 	v.texto = pieza("STATIC", "", 0x80, 0, x, 66, w, 290, idTexto)
 
 	v.condiciones = pieza("EDIT", "", tabula|0x00200000|0x0004|0x0800, 0x200, x, 96, w, 226, 0) // con barra, varias líneas, solo lectura
@@ -391,10 +392,8 @@ func dibuja() {
 			planos, bit uint16
 			resto       [6]uint32
 		}{tam: 40, w: int32(v.cw), h: int32(-v.ch), planos: 1, bit: 32}
-		gdi32.NewProc("SetStretchBltMode").Call(dc, 4)
-		gdi32.NewProc("SetBrushOrgEx").Call(dc, 0, 0, 0)
-		gdi32.NewProc("StretchDIBits").Call(dc, 0, 0, px(cartel), px(alto), 0, 0, uintptr(v.cw), uintptr(v.ch),
-			uintptr(unsafe.Pointer(&v.cartel[0])), uintptr(unsafe.Pointer(&cab)), 0, 0x00CC0020)
+		gdi32.NewProc("SetDIBitsToDevice").Call(dc, 0, 0, uintptr(v.cw), uintptr(v.ch), 0, 0, 0, uintptr(v.ch),
+			uintptr(unsafe.Pointer(&v.cartel[0])), uintptr(unsafe.Pointer(&cab)), 0)
 	}
 	r := rect{int32(px(cartel)), int32(px(374)), int32(px(ancho)), int32(px(375))}
 	b, _, _ := gdi32.NewProc("CreateSolidBrush").Call(0xDADADA)
@@ -440,18 +439,27 @@ func proceso(h, m, w, l uintptr) uintptr {
 	return r
 }
 
+// Deja el cartel ya reducido a su tamaño en esta pantalla, promediando: así Windows solo tiene que copiarlo.
 func cargaCartel() {
 	im, err := png.Decode(bytes.NewReader(cartelPNG))
 	if err != nil {
 		return
 	}
 	b := im.Bounds()
-	v.cw, v.ch = b.Dx(), b.Dy()
+	v.cw, v.ch = int(px(cartel)), int(px(alto))
 	v.cartel = make([]byte, 0, v.cw*v.ch*4)
-	for y := b.Min.Y; y < b.Max.Y; y++ {
-		for x := b.Min.X; x < b.Max.X; x++ {
-			r, g, az, _ := im.At(x, y).RGBA()
-			v.cartel = append(v.cartel, byte(az>>8), byte(g>>8), byte(r>>8), 0)
+	for y := 0; y < v.ch; y++ {
+		y0, y1 := y*b.Dy()/v.ch, (y+1)*b.Dy()/v.ch
+		for x := 0; x < v.cw; x++ {
+			x0, x1 := x*b.Dx()/v.cw, (x+1)*b.Dx()/v.cw
+			var rojo, verde, azul, n uint32
+			for j := y0; j < max(y1, y0+1); j++ {
+				for i := x0; i < max(x1, x0+1); i++ {
+					r, g, a, _ := im.At(b.Min.X+i, b.Min.Y+j).RGBA()
+					rojo, verde, azul, n = rojo+r>>8, verde+g>>8, azul+a>>8, n+1
+				}
+			}
+			v.cartel = append(v.cartel, byte(azul/n), byte(verde/n), byte(rojo/n), 0)
 		}
 	}
 }
